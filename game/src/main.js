@@ -22,7 +22,7 @@ const state = {
   aim: { x: SHEET.teeX, y: SHEET.teeY, power: 0, spin: 0.8 },
   aimStone: null, hint: '',
 };
-const fx = { trail: [], particles: [], sweepAt: null };
+const fx = { trail: [], particles: [], sweepAt: null, callout: null };
 const mouse = { x: 900, y: 400, down: false, speed: 0, lastX: 900, lastY: 400 };
 let charging = false, chargeDir = 1, cpuTimer = 0, settleTimer = 0, sweepCooldown = 0;
 
@@ -118,8 +118,10 @@ function update(dt) {
     const moving = state.stones.filter((s) => s.live && speedOf(s) > PHYS.stopSpeed);
     const lead = moving.sort((a, b) => b.x - a.x)[0];
     let sweep = null;
+    fx.sweepAt = null;
     if (lead && (mouse.speed > 520 || keys.has(' '))) {
       sweep = { x: lead.x + 42, y: lead.y, strength: 1 };
+      fx.sweepAt = { x: lead.x + 36, y: lead.y };
       fx.trail.push({ x: sweep.x, y: sweep.y + Math.sin(performance.now() / 40) * 14, life: 1 });
       sweepCooldown -= dt;
       if (sweepCooldown <= 0) { swish(); sweepCooldown = 0.28; }

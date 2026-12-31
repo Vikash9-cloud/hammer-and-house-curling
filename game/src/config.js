@@ -4,9 +4,9 @@
 export const VIEW = { w: 1280, h: 720 };
 
 export const SHEET = {
-  left: 70, right: 1210, top: 150, bottom: 650,
+  left: 70, right: 1210, top: 176, bottom: 636,
   hackX: 150, hogNearX: 330, hogFarX: 930,
-  teeX: 1065, teeY: 400,
+  teeX: 1065, teeY: 406,
   ringRadii: [118, 82, 46, 15], // 12ft, 8ft, 4ft, button (scaled)
 };
 
